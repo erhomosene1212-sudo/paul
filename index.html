@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>P-SOLE | Paul's Twin Crafted Footwear</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --nigerian-green: #008751;
+      --electric-blue: #00d4ff;
+      --sunset-orange: #ff6b35;
+      --deep-black: #0a0a0a;
+      --soft-white: #f8f9fa;
+      --gradient-main: linear-gradient(135deg, #008751 0%, #00d4ff 100%);
+      --gradient-fire: linear-gradient(45deg, #ff6b35, #f7931e);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--deep-black);
+      color: #fff;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor-dot, .cursor-outline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--electric-blue);
+    }
+
+    .cursor-outline {
+      width: 40px;
+      height: 40px;
+      border: 2px solid rgba(0, 212, 255, 0.5);
+      transition: all 0.1s ease-out;
+    }
+
+    body:hover .cursor-outline.hovered {
+      width: 60px;
+      height: 60px;
+      border-color: var(--sunset-orange);
+      background: rgba(255, 107, 53, 0.1);
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s;
+    }
+
+    .navbar.scrolled {
+      padding: 0.3rem 0;
+      background: rgba(10, 10, 10, 0.98);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      font-size: 2rem;
+      color: var(--electric-blue);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-mark {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .twin-badge {
+      background: var(--gradient-fire);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.65rem;
+      margin-left: 8px;
+      vertical-align: super;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .logo-tag {
+      font-size: 0.75rem;
+      color: var(--sunset-orange);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+    }
+
+    .nav-link {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: color 0.3s;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-main);
+      transition: width 0.3s;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-link:hover {
+      color: var(--electric-blue);
+    }
+
+    .active-page {
+      color: var(--electric-blue);
+    }
+
+    .menu-toggle {
+      display: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero Slider */
+    .hero-slider {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .slide-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.1);
+      transition: transform 8s ease;
+    }
+
+    .slide.active .slide-bg {
+      transform: scale(1);
+    }
+
+    .slide-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8));
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 2rem;
+      transform: translateY(50px);
+      opacity: 0;
+      transition: all 0.8s ease 0.4s;
+    }
+
+    .slide.active .slide-content {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      text-shadow: 2px 4px 8px rgba(0,0,0,0.6);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 0%, var(--electric-blue) 50%, var(--sunset-orange) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.25rem;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      color: rgba(255,255,255,0.9);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-outline {
+      padding: 1.1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: all 0.3s;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--gradient-main);
+      color: white;
+      box-shadow: 0 4px 20px rgba(0, 135, 81, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 135, 81, 0.6);
+    }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.1);
+      color: white;
+      border: 2px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: var(--deep-black);
+      transform: translateY(-3px);
+    }
+
+    /* Slider Controls */
+    .slider-controls {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 1rem;
+      z-index: 10;
+    }
+
+    .slider-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .slider-dot.active {
+      background: var(--electric-blue);
+      transform: scale(1.3);
+      border-color: white;
+    }
+
+    .slider-arrows {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 2rem;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .arrow {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      pointer-events: auto;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .arrow:hover {
+      background: var(--electric-blue);
+      transform: scale(1.1);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 50px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      padding-top: 10px;
+      z-index: 10;
+    }
+
+    .scroll-indicator span {
+      width: 4px;
+      height: 10px;
+      background: var(--electric-blue);
+      border-radius: 2px;
+      animation: scrollDown 2s infinite;
+    }
+
+    @keyframes scrollDown {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(20px); opacity: 0; }
+    }
+
+    /* Sections General */
+    section {
+      position: relative;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .pre-title {
+      color: var(--sunset-orange);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .accent {
+      color: var(--electric-blue);
+    }
+
+    .header-line {
+      width: 80px;
+      height: 4px;
+      background: var(--gradient-main);
+      margin: 1.5rem auto;
+      border-radius: 2px;
+    }
+
+    /* Featured Categories */
+    .featured {
+      padding: 6rem 2rem;
+      background: linear-gradient(to bottom, var(--deep-black), #111);
+      overflow: hidden;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .category-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 3.5rem 2.5rem;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .category-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 0%, rgba(0, 212, 255, 0.08) 100%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .category-card:hover::before {
+      opacity: 1;
+    }
+
+    .category-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--electric-blue);
+      box-shadow: 0 25px 50px rgba(0, 212, 255, 0.15);
+    }
+
+    .cat-icon {
+      font-size: 3.5rem;
+      color: var(--electric-blue);
+      margin-bottom: 2rem;
+      height: 100px;
+      width: 100px;
+      background: rgba(0, 212, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 2rem;
+      transition: all 0.5s;
+    }
+
+    .category-card:hover .cat-icon {
+      transform: rotateY(360deg) scale(1.1);
+      background: var(--gradient-main);
+      color: white;
+    }
+
+    .category-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .category-card p {
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    .cat-link {
+      color: var(--electric-blue);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+      font-size: 1.1rem;
+    }
+
+    .cat-link:hover {
+      gap: 1rem;
+      color: var(--sunset-orange);
+    }
+
+    /* Collections Grid - 10 Items */
+    .collections {
+      padding: 6rem 2rem;
+      background: #0f0f0f;
+    }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .collection-item {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.4s;
+      cursor: pointer;
+    }
+
+    .collection-item:hover {
+      transform: translateY(-10px);
+      border-color: var(--electric-blue);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .collection-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .collection-item:hover .collection-img {
+      transform: scale(1.1);
+    }
+
+    .collection-info {
+      padding: 1.5rem;
+      position: relative;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    }
+
+    .collection-tag {
+      position: absolute;
+      top: -15px;
+      right: 20px;
+      background: var(--gradient-fire);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .collection-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .collection-price {
+      color: var(--electric-blue);
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .collection-desc {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Twin Story Section */
+    .twin-section {
+      padding: 6rem 2rem;
+      background: linear-gradient(rgba(10,10,10,0.9), rgba(10,10,10,0.9)), 
+                  url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920') center/cover fixed;
+      position: relative;
+    }
+
+    .twin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .twin-image-wrapper {
+      position: relative;
+    }
+
+    .twin-img {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+      position: relative;
+      z-index: 2;
+      border: 3px solid rgba(255,255,255,0.1);
+    }
+
+    .twin-floating {
+      position: absolute;
+      background: var(--gradient-fire);
+      padding: 1rem 1.5rem;
+      border-radius: 15px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(255,107,53,0.3);
+      z-index: 3;
+      animation: float 4s ease-in-out infinite;
+      font-size: 0.9rem;
+    }
+
+    .twin-floating:nth-child(2) { top: -20px; right: -20px; animation-delay: 0.5s; }
+    .twin-floating:nth-child(3) { bottom: 40px; left: -30px; background: var(--gradient-main); animation-delay: 1.5s; }
+
+    .twin-content h2 {
+      margin-bottom: 2rem;
+      font-size: 3rem;
+    }
+
+    .twin-content p {
+      color: rgba(255,255,255,0.85);
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+      font-size: 1.15rem;
+    }
+
+    .twin-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-item h3 {
+      font-size: 2.8rem;
+      color: var(--electric-blue);
+      font-family: 'Space Grotesk', sans-serif;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-item p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* Process Section */
+    .process-section {
+      padding: 6rem 2rem;
+      background: var(--deep-black);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .process-card {
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      background: rgba(255,255,255,0.02);
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.3s;
+    }
+
+    .process-card:hover {
+      background: rgba(255,255,255,0.05);
+      transform: translateY(-5px);
+      border-color: rgba(0,212,255,0.3);
+    }
+
+    .process-card:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--electric-blue);
+      font-size: 1.5rem;
+      opacity: 0.4;
+    }
+
+    .process-number {
+      width: 70px;
+      height: 70px;
+      background: var(--gradient-main);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 0 auto 1.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+      box-shadow: 0 10px 30px rgba(0,135,81,0.3);
+    }
+
+    .process-card h3 {
+      margin-bottom: 1rem;
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    .process-card p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonials::before {
+      content: '"';
+      position: absolute;
+      top: 0;
+      left: 2rem;
+      font-size: 25rem;
+      color: rgba(255,255,255,0.02);
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .testimonial-slider {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+
+    .testimonial-slide {
+      display: none;
+      animation: fadeIn 0.6s;
+    }
+
+    .testimonial-slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .testimonial-text {
+      font-size: 1.6rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 2.5rem;
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+
+    .author-img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 3px solid var(--electric-blue);
+      object-fit: cover;
+      padding: 3px;
+      background: var(--deep-black);
+    }
+
+    .author-info {
+      text-align: left;
+    }
+
+    .author-info h4 {
+      color: white;
+      margin-bottom: 0.2rem;
+      font-size: 1.2rem;
+    }
+
+    .author-info span {
+      color: var(--sunset-orange);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      padding: 6rem 2rem;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), 
+                  url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920') center/cover fixed;
+      position: relative;
+    }
+
+    .cta-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 30px;
+      padding: 4rem;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+
+    .cta-card h3 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .cta-card p {
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 2.5rem;
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+
+    .cta-form {
+      display: flex;
+      gap: 1rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .cta-form input {
+      flex: 1;
+      padding: 1.2rem 1.8rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .cta-form input::placeholder {
+      color: rgba(255,255,255,0.5);
+    }
+
+    .cta-form input:focus {
+      border-color: var(--electric-blue);
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* Footer */
+    .footer {
+      background: #050505;
+      padding: 5rem 2rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--electric-blue);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.6);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s;
+      font-size: 1.2rem;
+    }
+
+    .social-links a:hover {
+      background: var(--gradient-main);
+      transform: translateY(-5px) scale(1.1);
+    }
+
+    .footer-links h4 {
+      color: white;
+      margin-bottom: 1.5rem;
+      font-size: 1.2rem;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: all 0.3s;
+      font-size: 1.05rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--electric-blue);
+      padding-left: 5px;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 4rem auto 0;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.95rem;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 968px) {
+      body { cursor: auto; }
+      .cursor-dot, .cursor-outline { display: none; }
+      
+      .twin-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+      }
+      
+      .twin-image-wrapper { order: -1; max-width: 500px; margin: 0 auto; }
+      .twin-floating { display: none; }
+      .twin-stats { justify-content: center; }
+      
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-card:nth-child(2)::after { display: none; }
+      
+      .footer-container { grid-template-columns: 1fr 1fr; }
+      
+      .collections-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      
+      .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 80px;
+        flex-direction: column;
+        background: rgba(10,10,10,0.98);
+        width: 100%;
+        text-align: center;
+        transition: 0.4s;
+        padding: 3rem 0;
+        gap: 2rem;
+        border-top: 1px solid rgba(255,255,255,0.1);
+      }
+      
+      .nav-menu.active { left: 0; }
+      
+      .hero-title { font-size: 2.8rem; }
+      .hero-desc { font-size: 1.1rem; }
+      
+      .process-grid { grid-template-columns: 1fr; }
+      .process-card::after { display: none; }
+      
+      .twin-stats { grid-template-columns: 1fr; gap: 1.5rem; }
+      
+      .cta-form { flex-direction: column; }
+      
+      .footer-container { grid-template-columns: 1fr; text-align: center; }
+      .social-links { justify-content: center; }
+      .author-info { text-align: center; }
+      .testimonial-author { flex-direction: column; }
+      
+      .slider-arrows { display: none; }
+    }
+
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-icon"><i class="fas fa-shoe-prints"></i></div>
+        <div class="logo-text">
+          <div>
+            <span class="logo-mark">P-SOLE</span>
+            <span class="twin-badge">Twin</span>
+          </div>
+          <span class="logo-tag">Handcrafted by Paul</span>
+        </div>
+      </a>
+      
+      <div class="menu-toggle" id="mobile-menu">
+        <i class="fas fa-bars"></i>
+      </div>
+      
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active-page">Home</a></li>
+        <li><a href="#collections" class="nav-link">Collections</a></li>
+        <li><a href="#twin-story" class="nav-link">Our Story</a></li>
+        <li><a href="#process" class="nav-link">Process</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Slider -->
+  <section class="hero-slider" id="home">
+    <!-- Slide 1 -->
+    <div class="slide active">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1549298916-b41d501d3772?w=1920');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="hero-badge"><i class="fas fa-map-marker-alt"></i> Warri Delta, Nigeria</span>
+        <h1 class="hero-title">Walk in <span class="gradient-text">Originality</span></h1>
+        <p class="hero-desc">Handcrafted footwear that tells your story. From the streets of Lagos to the world, Paul creates kicks that match your hustle. Twin precision in every stitch.</p>
+        <div class="hero-buttons">
+          <a href="#collections" class="btn-primary">View 10 Collections <i class="fas fa-arrow-right"></i></a>
+          <a href="#contact" class="btn-outline">Custom Order</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=1920');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="hero-badge"><i class="fas fa-hand-sparkles"></i> 100% Handmade</span>
+        <h1 class="hero-title">Twin <span class="gradient-text">Precision</span></h1>
+        <p class="hero-desc">Every stitch perfected. Every sole tested. When you're a twin, you learn that details matter twice as much. Experience the P-SOLE difference.</p>
+        <div class="hero-buttons">
+          <a href="#twin-story" class="btn-primary">Meet Paul <i class="fas fa-user"></i></a>
+          <a href="#process" class="btn-outline">See Process</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <div class="slide-bg" style="background-image: url('https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=1920');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="hero-badge"><i class="fas fa-fire"></i> Hot Drop</span>
+        <h1 class="hero-title">Nigerian <span class="gradient-text">Heat</span></h1>
+        <p class="hero-desc">Bold designs for bold moves. Premium leather, traditional techniques, modern swagger. Discover our latest 10 signature collections.</p>
+        <div class="hero-buttons">
+          <a href="#collections" class="btn-primary">Shop Now <i class="fas fa-shopping-bag"></i></a>
+          <a href="#testimonials" class="btn-outline">Reviews</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="slider-arrows">
+      <div class="arrow" id="prevSlide"><i class="fas fa-chevron-left"></i></div>
+      <div class="arrow" id="nextSlide"><i class="fas fa-chevron-right"></i></div>
+    </div>
+
+    <div class="slider-controls">
+      <div class="slider-dot active" data-slide="0"></div>
+      <div class="slider-dot" data-slide="1"></div>
+      <div class="slider-dot" data-slide="2"></div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- Featured Categories -->
+  <section class="featured">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="pre-title">Signature Craft</span>
+        <h2>Browse by <span class="accent">Category</span></h2>
+        <div class="header-line"></div>
+      </div>
+      
+      <div class="category-grid">
+        <div class="category-card fade-in">
+          <div class="cat-icon"><i class="fas fa-shoe-prints"></i></div>
+          <h3>Men's Collection</h3>
+          <p>From sleek loafers to bold sneakers. Crafted for the modern Nigerian man who values tradition and street style.</p>
+          <a href="#collections" class="cat-link">Shop Men <i class="fas fa-chevron-right"></i></a>
+        </div>
+        
+        <div class="category-card fade-in">
+          <div class="cat-icon"><i class="fas fa-female"></i></div>
+          <h3>Women's Collection</h3>
+          <p>Elegant heels, comfortable flats, and statement pieces. Designed for queens who walk with confidence.</p>
+          <a href="#collections" class="cat-link">Shop Women <i class="fas fa-chevron-right"></i></a>
+        </div>
+        
+        <div class="category-card fade-in">
+          <div class="cat-icon"><i class="fas fa-slippers"></i></div>
+          <h3>Traditional Slippers</h3>
+          <p>Authentic Nigerian designs with contemporary comfort. Perfect for owambes or casual flexing.</p>
+          <a href="#collections" class="cat-link">View Slippers <i class="fas fa-chevron-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Collections Grid -->
+  <section class="collections" id="collections">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="pre-title">The Complete Collection</span>
+        <h2>10 Signature <span class="accent">Designs</span></h2>
+        <div class="header-line"></div>
+        <p style="color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto;">Each pair tells a story. From corporate meetings to traditional weddings, find your perfect sole-mate below.</p>
+      </div>
+
+      <div class="collections-grid">
+        <!-- Item 1 -->
+        <div class="collection-item fade-in">
+          <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400" alt="Heritage Loafer" class="collection-img">
+          <div class="collection-info">
+            <span class="collection-tag">Bestseller</span>
+            <h3>Heritage Loafer</h3>
+            <div class="collection-price">₦25,000</div>
+            <p class="collection-desc">Classic suede with twin-stitch detail</p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="collection-item fade-in">
+          <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400" alt="Lagos Classic" class="collection-img">
+          <div class="collection-info">
+            <span class="collection-tag">New</span>
+            <h3>Lagos Classic</h3>
+            <div class="collection-price">₦30,000</div>
+            <p class="collection-desc">Premium leather oxford style</p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="collection-item fade-in">
+          <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=400" alt="Twin Stitch" class="collection-img">
+          <div class="collection-info">
+            <span class="collection-tag">Limited</span>
+            <h3>Twin Stitch Sneaker</h3>
+            <div class="collection-price">₦35,000</div>
+            <p class="collection-desc">Urban comfort with traditional accents</p>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="collection-item fade-in">
+          <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400" alt="Velvet Slipper" class="collection-img">
+          <div class="collection-info">
+            <span class="collection-tag">Hot</span>
+            <h3>Velvet Slipper</h3>
+            <div class="collection-price">₦22,000</div>
+            <p class="collection-desc">Royal blue for special occasions</p>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="collection-item fade-in">
+          <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400" alt="Ankara Fusion" class="collection-img">
+          <div class="collection-info">
+            <span class="collection-tag">Unique</span>
+            <h3>Ankara Fusion</h3>
+            <div class="collection-price">₦28,000</div>
+            <p class="collection-desc">Traditional fabric meets modern sole</p>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="collection-item fade-in">
+          <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400" alt="Corporate Queen" class="collection-img">
+          <div class="collection-info">
+            <span class="collection-tag">Elegant</span>
+            <h3>Corporate Queen</h3>
+            <div class="collection-price">₦32,000</div>
+            <p class="collection-desc">Heels designed for 9-5 comfort</p>
+          </div>
+        </div>
+
+        <!-- Item 7 -->
+        <div class="collection-item fade-in">
+          <img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?w=400" alt="Aso-Ebi Special" class="collection-img">
+          <div class="collection-info">
+            <span class="collection-tag">Party</span>
+            <h3>Aso-Ebi Special</h3>
+            <div class="collection-price">₦27,000</div>
+            <p class="collection-desc">Matching sets for celebrations</p>
+          </div>
+        </div>
+
+        <!-- Item 8 -->
+        <div class="collection-item fade-in">
+          <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400" alt="Market Day" class="collection-img">
+          <div class="collection-info">
+            <span class="collection-tag">Casual</span>
+            <h3>Market Day Slipper</h3>
+            <div class="collection-price">₦18,000</div>
+            <p class="collection-desc">Durable leather for everyday hustle</p>
+          </div>
+        </div>
+
+        <!-- Item 9 -->
+        <div class="collection-item fade-in">
+          <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400" alt="Executive Brogue" class="collection-img">
+          <div class="collection-info">
+            <span class="collection-tag">Premium</span>
+            <h3>Executive Brogue</h3>
+            <div class="collection-price">₦45,000</div>
+            <p class="collection-desc">Hand-painted patina finish</p>
+          </div>
+        </div>
+
+        <!-- Item 10 -->
+        <div class="collection-item fade-in">
+          <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400" alt="Twin Signature" class="collection-img">
+          <div class="collection-info">
+            <span class="collection-tag">Iconic</span>
+            <h3>Twin Signature</h3>
+            <div class="collection-price">₦40,000</div>
+            <p class="collection-desc">Paul's masterpiece. Only 20 made.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Twin Story -->
+  <section class="twin-section" id="twin-story">
+    <div class="container twin-grid">
+      <div class="twin-image-wrapper fade-in">
+        <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600" alt="Paul crafting shoes" class="twin-img">
+        <div class="twin-floating">🇳🇬 Warri Born</div>
+        <div class="twin-floating">Twin Precision</div>
+      </div>
+      
+      <div class="twin-content fade-in">
+        <span class="pre-title">The Maker & His Twin</span>
+        <h2>Paul — <span class="accent">Sole Architect</span></h2>
+        <p>They say twins share a special bond. For Paul, that bond translates into every pair of shoes he crafts. Growing up in Warri with his twin brother, Paul learned early that great things come in pairs.</p>
+        
+        <p>While his brother pursued his own path, Paul dedicated himself to the art of shoemaking — but the twin connection remains in every stitch. Double the attention to detail. Double the passion. Double the pride.</p>
+        
+        <p>From humble beginnings in a small Warri workshop to dressing Nigeria's finest, Paul's journey is proof that when you put your soul (and sole) into your work, the world notices.</p>
+        
+        <div class="twin-stats">
+          <div class="stat-item">
+            <h3>500+</h3>
+            <p>Happy Customers</p>
+          </div>
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>Handcrafted</p>
+          </div>
+          <div class="stat-item">
+            <h3>24/7</h3>
+            <p>Custom Support</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="process-section" id="process">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="pre-title">How We Work</span>
+        <h2>The <span class="accent">Process</span></h2>
+        <div class="header-line"></div>
+      </div>
+      
+      <div class="process-grid">
+        <div class="process-card fade-in">
+          <div class="process-number">01</div>
+          <h3>Design</h3>
+          <p>Sketching unique patterns inspired by Nigerian heritage and modern trends.</p>
+        </div>
+        
+        <div class="process-card fade-in">
+          <div class="process-number">02</div>
+          <h3>Select</h3>
+          <p>Hand-picking premium leather and materials from local Balogun markets.</p>
+        </div>
+        
+        <div class="process-card fade-in">
+          <div class="process-number">03</div>
+          <h3>Craft</h3>
+          <p>Precision cutting, twin-stitching, and assembly with obsessive attention.</p>
+        </div>
+        
+        <div class="process-card fade-in">
+          <div class="process-number">04</div>
+          <h3>Deliver</h3>
+          <p>Quality checked, packaged with love, and shipped nationwide.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="pre-title">Testimonials</span>
+        <h2>Client <span class="accent">Love</span></h2>
+        <div class="header-line"></div>
+      </div>
+      
+      <div class="testimonial-slider">
+        <div class="testimonial-slide active">
+          <p class="testimonial-text">"Paul doesn't just make shoes — he creates confidence. My custom loafers have become my signature. Everyone asks where I got them!"</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200" alt="Chidi" class="author-img">
+            <div class="author-info">
+              <h4>Chidi Obi</h4>
+              <span>Business Executive, Warri </span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-slide">
+          <p class="testimonial-text">"The twin precision is real! I've never had slippers fit so perfectly. Paul understood exactly what I wanted for my traditional wedding."</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200" alt="Ada" class="author-img">
+            <div class="author-info">
+              <h4> Ada </h4>
+              <span>Bride & Fashion Blogger</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-slide">
+          <p class="testimonial-text">"Finally, a Nigerian shoemaker who understands Gen Z aesthetics but keeps it classy. My P-SOLEs are my go-to for every event."</p>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200" alt="Tunde" class="author-img">
+            <div class="author-info">
+              <h4>Tunde Bakare</h4>
+              <span>Content Creator, Abuja</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="cta-card fade-in">
+      <h3>Ready to step up?</h3>
+      <p>Join the P-SOLE family. Get exclusive drops, behind-the-scenes twin content, and 10% off your first custom order.</p>
+      <div class="cta-form">
+        <input type="email" placeholder="Enter your email address" id="cta-email">
+        <button class="btn-primary" id="cta-btn">Get 10% Off <i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="footer-logo"><i class="fas fa-shoe-prints"></i> P-SOLE</div>
+        <p>Handcrafted footwear for the unstoppable. Twin precision, Nigerian soul. Every pair crafted with double the love in Lagos, Nigeria. 🇳🇬</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#collections">Men's Shoes</a></li>
+          <li><a href="#collections">Women's Shoes</a></li>
+          <li><a href="#collections">Slippers</a></li>
+          <li><a href="#collections">Limited Editions</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#twin-story">About Paul</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Wholesale</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>© 2026 P-SOLE by Paul & Twin. Designed with <i class="fas fa-heart" style="color: #ff6b35;"></i> in Nigeria</p>
+    </div>
+  </footer>
+
+  <script>
+    // Custom Cursor
+    const cursorDot = document.querySelector('.cursor-dot');
+    const cursorOutline = document.querySelector('.cursor-outline');
+    
+    window.addEventListener('mousemove', (e) => {
+      const posX = e.clientX;
+      const posY = e.clientY;
+      
+      cursorDot.style.left = `${posX}px`;
+      cursorDot.style.top = `${posY}px`;
+      
+      cursorOutline.animate({
+        left: `${posX}px`,
+        top: `${posY}px`
+      }, { duration: 500, fill: "forwards" });
+    });
+    
+    // Hover effect for cursor
+    const hoverElements = document.querySelectorAll('a, button, .collection-item, .arrow, .category-card');
+    hoverElements.forEach(el => {
+      el.addEventListener('mouseenter', () => cursorOutline.classList.add('hovered'));
+      el.addEventListener('mouseleave', () => cursorOutline.classList.remove('hovered'));
+    });
+
+    // Hero Slider
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.slider-dot');
+    const totalSlides = slides.length;
+    let slideInterval;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        dots[i].classList.remove('active');
+        if (i === index) {
+          slide.classList.add('active');
+          dots[i].classList.add('active');
+        }
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      showSlide(currentSlide);
+    }
+
+    function startSlideshow() {
+      slideInterval = setInterval(nextSlide, 6000);
+    }
+
+    function stopSlideshow() {
+      clearInterval(slideInterval);
+    }
+
+    document.getElementById('nextSlide').addEventListener('click', () => {
+      stopSlideshow();
+      nextSlide();
+      startSlideshow();
+    });
+
+    document.getElementById('prevSlide').addEventListener('click', () => {
+      stopSlideshow();
+      prevSlide();
+      startSlideshow();
+    });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        stopSlideshow();
+        currentSlide = index;
+        showSlide(currentSlide);
+        startSlideshow();
+      });
+    });
+
+    startSlideshow();
+
+    // Testimonial Slider
+    const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+    let currentTestimonial = 0;
+
+    function rotateTestimonials() {
+      testimonialSlides[currentTestimonial].classList.remove('active');
+      currentTestimonial = (currentTestimonial + 1) % testimonialSlides.length;
+      testimonialSlides[currentTestimonial].classList.add('active');
+    }
+
+    setInterval(rotateTestimonials, 5000);
+
+    // Mobile Menu
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navMenu = document.getElementById('navMenu');
+    
+    mobileMenu.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      const icon = mobileMenu.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-times');
+    });
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // CTA Form
+    document.getElementById('cta-btn').addEventListener('click', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('cta-email').value;
+      if(email && email.includes('@')) {
+        alert(`Welcome to the P-SOLE family! 🎉\n\nWe've sent a 10% discount code to: ${email}\n\nUse code: TWIN10 at checkout.\n\nExpect updates on new drops and twin content!`);
+        document.getElementById('cta-email').value = '';
+      } else {
+        alert("Please enter a valid email address.");
+      }
+    });
+
+    // Intersection Observer for fade-in animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach((el) => {
+      observer.observe(el);
+    });
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+          // Close mobile menu if open
+          navMenu.classList.remove('active');
+          mobileMenu.querySelector('i').classList.remove('fa-times');
+          mobileMenu.querySelector('i').classList.add('fa-bars');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
